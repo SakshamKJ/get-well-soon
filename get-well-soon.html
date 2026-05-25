@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Well Soon 🐻</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #FFF8F0;
+    --soft-pink: #FFD6E0;
+    --rose: #FF9BB5;
+    --deep-rose: #E8638A;
+    --bear-brown: #C47B3F;
+    --bear-light: #E8A86B;
+    --bear-dark: #8B5623;
+    --warm-gold: #FFD166;
+    --mint: #C8F0D8;
+    --lavender: #E8D5F5;
+    --sky: #C9E8FF;
+    --text-dark: #4A3728;
+    --text-mid: #7A5C4F;
+    --text-light: #A08070;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* FLOATING PARTICLES */
+  .particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.35;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.35; }
+    90% { opacity: 0.35; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,248,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--soft-pink);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 22px;
+    color: var(--deep-rose);
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+  }
+  .nav-tab {
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    background: transparent;
+    color: var(--text-mid);
+    transition: all 0.3s ease;
+  }
+  .nav-tab:hover {
+    background: var(--soft-pink);
+    color: var(--deep-rose);
+  }
+  .nav-tab.active {
+    background: var(--deep-rose);
+    color: white;
+    border-color: var(--deep-rose);
+  }
+
+  /* PAGES */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 80px;
+    position: relative;
+    z-index: 1;
+  }
+  .page.active { display: block; }
+
+  /* ===== PAGE 1: HOME ===== */
+  .hero {
+    text-align: center;
+    padding: 60px 24px 40px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .hero-bear {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 24px;
+    animation: bearBounce 3s ease-in-out infinite;
+  }
+  @keyframes bearBounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+  }
+  .hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(32px, 6vw, 52px);
+    color: var(--deep-rose);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    text-shadow: 3px 3px 0 var(--soft-pink);
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .big-message {
+    background: white;
+    border: 3px solid var(--soft-pink);
+    border-radius: 24px;
+    padding: 32px;
+    margin: 0 auto 40px;
+    max-width: 580px;
+    position: relative;
+    box-shadow: 6px 6px 0 var(--soft-pink);
+  }
+  .big-message::before {
+    content: '🐻';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 36px;
+  }
+  .big-message p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text-mid);
+  }
+  .big-message p strong {
+    color: var(--deep-rose);
+    font-weight: 800;
+  }
+
+  /* HEARTS ROW */
+  .hearts-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .heart-pill {
+    background: var(--soft-pink);
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--deep-rose);
+    animation: pillPulse 2s ease-in-out infinite;
+  }
+  .heart-pill:nth-child(2) { animation-delay: 0.3s; }
+  .heart-pill:nth-child(3) { animation-delay: 0.6s; }
+  @keyframes pillPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  /* CARE CARDS */
+  .cards-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+  .cards-section h2 {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    color: var(--bear-brown);
+    margin-bottom: 24px;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .care-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    border: 2px solid;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+  .care-card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+  .care-card:nth-child(1) { border-color: var(--rose); background: #fff5f8; }
+  .care-card:nth-child(2) { border-color: var(--warm-gold); background: #fffbf0; }
+  .care-card:nth-child(3) { border-color: #b5d9b5; background: #f0fbf0; }
+  .care-card:nth-child(4) { border-color: #b5c9e8; background: #f0f5ff; }
+  .care-card .icon { font-size: 40px; margin-bottom: 12px; }
+  .care-card h3 { font-size: 16px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+  .care-card p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+
+  /* ===== PAGE 2: MISS YOU ===== */
+  .miss-hero {
+    text-align: center;
+    padding: 50px 24px 30px;
+  }
+  .miss-hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(28px, 5vw, 46px);
+    color: var(--bear-brown);
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 0 var(--warm-gold);
+  }
+
+  /* POLAROIDS */
+  .memories-section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px;
+  }
+  .memories-section h2 {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 24px;
+    color: var(--deep-rose);
+    margin-bottom: 28px;
+  }
+  .polaroids {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+  }
+  .polaroid {
+    background: white;
+    padding: 16px 16px 36px;
+    border-radius: 4px;
+    box-shadow: 4px 4px 20px rgba(0,0,0,0.12);
+    width: 200px;
+    transition: transform 0.3s ease;
+    cursor: default;
+  }
+  .polaroid:nth-child(odd) { transform: rotate(-3deg); }
+  .polaroid:nth-child(even) { transform: rotate(2deg); }
+  .polaroid:hover { transform: rotate(0deg) scale(1.05) !important; z-index: 10; }
+  .polaroid-img {
+    width: 168px;
+    height: 140px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    margin-bottom: 12px;
+  }
+  .polaroid p {
+    font-size: 13px;
+    text-align: center;
+    color: var(--text-mid);
+    font-weight: 700;
+    font-family: 'Pacifico', cursive;
+    font-size: 14px;
+  }
+
+  /* MISS YOU REASONS */
+  .reasons-section {
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 0 24px 60px;
+  }
+  .reasons-section h2 {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 24px;
+    color: var(--deep-rose);
+    margin-bottom: 24px;
+  }
+  .reason-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--rose);
+    box-shadow: 3px 3px 0 var(--soft-pink);
+    transition: transform 0.2s;
+  }
+  .reason-item:hover { transform: translateX(4px); }
+  .reason-item:nth-child(even) { border-left-color: var(--warm-gold); box-shadow: 3px 3px 0 #ffeaa0; }
+  .reason-num {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    color: var(--rose);
+    line-height: 1;
+    min-width: 36px;
+  }
+  .reason-item:nth-child(even) .reason-num { color: var(--bear-brown); }
+  .reason-text { font-size: 15px; color: var(--text-mid); line-height: 1.6; padding-top: 4px; }
+
+  /* ===== PAGE 3: CHEER UP ===== */
+  .cheer-hero {
+    text-align: center;
+    padding: 50px 24px 20px;
+  }
+  .cheer-hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(28px, 5vw, 46px);
+    color: var(--deep-rose);
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 0 var(--soft-pink);
+  }
+
+  /* HUG BUTTON */
+  .hug-section {
+    text-align: center;
+    padding: 20px 24px;
+  }
+  .hug-btn {
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(232,99,138,0.4);
+    margin-bottom: 16px;
+  }
+  .hug-btn:hover { transform: scale(1.08); box-shadow: 0 10px 30px rgba(232,99,138,0.5); }
+  .hug-btn:active { transform: scale(0.95); }
+  #hug-msg {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--deep-rose);
+    min-height: 30px;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+  }
+
+  /* VIRTUAL HUG ANIMATION */
+  #hug-display {
+    font-size: 64px;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .hug-bear {
+    display: inline-block;
+    animation: none;
+  }
+  .hug-bear.hugging { animation: hugMove 1s ease-in-out forwards; }
+  @keyframes hugMove {
+    0% { transform: translateX(0); }
+    30% { transform: translateX(20px) scale(1.1); }
+    60% { transform: translateX(10px) scale(1.15); }
+    100% { transform: translateX(0) scale(1); }
+  }
+
+  /* AFFIRMATIONS */
+  .affirmations {
+    max-width: 700px;
+    margin: 10px auto;
+    padding: 0 24px;
+  }
+  .affirmations h2 {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 24px;
+    color: var(--bear-brown);
+    margin-bottom: 20px;
+  }
+  .affirmation-box {
+    background: white;
+    border: 3px solid var(--warm-gold);
+    border-radius: 20px;
+    padding: 28px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 4px 4px 0 var(--warm-gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .affirmation-box::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: rgba(255,209,102,0.15);
+    border-radius: 50%;
+  }
+  #affirmation-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 60px;
+    transition: all 0.4s;
+  }
+  .affirmation-btn {
+    background: var(--warm-gold);
+    color: var(--text-dark);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 16px;
+  }
+  .affirmation-btn:hover { transform: scale(1.05); background: #ffc533; }
+
+  /* WISHES BUBBLES */
+  .wishes {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 0 24px 60px;
+  }
+  .wishes h2 {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 24px;
+    color: var(--deep-rose);
+    margin-bottom: 24px;
+  }
+  .wishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+  }
+  .wish-bubble {
+    background: white;
+    border-radius: 50px 50px 50px 4px;
+    padding: 20px 22px;
+    border: 2px solid;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    transition: transform 0.2s;
+  }
+  .wish-bubble:hover { transform: scale(1.04); }
+  .wish-bubble:nth-child(1) { border-color: var(--rose); color: var(--deep-rose); background: #fff5f8; }
+  .wish-bubble:nth-child(2) { border-color: #b5d9b5; color: #2d7a2d; background: #f0fbf0; border-radius: 50px 50px 4px 50px; }
+  .wish-bubble:nth-child(3) { border-color: var(--warm-gold); color: #7a5a00; background: #fffbf0; }
+  .wish-bubble:nth-child(4) { border-color: #b5c9e8; color: #1a4a8a; background: #f0f5ff; border-radius: 50px 50px 4px 50px; }
+  .wish-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+
+  /* PAGE 4: LETTER */
+  .letter-page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+  .letter-page h1 {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(26px, 5vw, 42px);
+    color: var(--deep-rose);
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 0 var(--soft-pink);
+  }
+  .letter-envelope {
+    background: white;
+    border: 3px solid var(--soft-pink);
+    border-radius: 20px;
+    padding: 48px 40px;
+    position: relative;
+    box-shadow: 8px 8px 0 var(--soft-pink);
+  }
+  .letter-envelope::before {
+    content: '🐻💌';
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+  }
+  .letter-sticker-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    justify-content: flex-end;
+  }
+  .sticker { font-size: 28px; filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.1)); }
+  .letter-text {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text-mid);
+  }
+  .letter-text p { margin-bottom: 16px; }
+  .letter-text strong { color: var(--deep-rose); font-weight: 800; }
+  .letter-sign {
+    font-family: 'Pacifico', cursive;
+    font-size: 22px;
+    color: var(--bear-brown);
+    margin-top: 24px;
+    text-align: right;
+  }
+  .confetti-btn {
+    display: block;
+    margin: 30px auto 0;
+    background: linear-gradient(135deg, var(--deep-rose), var(--rose));
+    color: white;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 6px 18px rgba(232,99,138,0.35);
+  }
+  .confetti-btn:hover { transform: scale(1.07); }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+    z-index: 999;
+    pointer-events: none;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-light);
+    font-size: 14px;
+    border-top: 2px dashed var(--soft-pink);
+    font-weight: 700;
+  }
+
+  /* BEAR SVG */
+  .bear-svg { width: 100%; height: 100%; }
+
+  @media (max-width: 500px) {
+    .nav-tab { padding: 7px 12px; font-size: 13px; }
+    .nav-logo { font-size: 18px; }
+    .polaroid { width: 160px; }
+    .polaroid-img { width: 128px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">I miss you!!!!</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home', this)">🏠 Home</button>
+    <button class="nav-tab" onclick="showPage('missyou', this)">💛 Miss You</button>
+    <button class="nav-tab" onclick="showPage('cheerup', this)">🌸 Cheer Up</button>
+    <button class="nav-tab" onclick="showPage('letter', this)">💌 Letter</button>
+  </div>
+</nav>
+
+<!-- ===== PAGE 1: HOME ===== -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bear">
+      <svg class="bear-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- ears -->
+        <circle cx="38" cy="42" r="22" fill="#C47B3F"/>
+        <circle cx="122" cy="42" r="22" fill="#C47B3F"/>
+        <circle cx="38" cy="42" r="13" fill="#E8A86B"/>
+        <circle cx="122" cy="42" r="13" fill="#E8A86B"/>
+        <!-- head -->
+        <ellipse cx="80" cy="88" rx="55" ry="52" fill="#C47B3F"/>
+        <!-- face highlight -->
+        <ellipse cx="80" cy="96" rx="34" ry="28" fill="#E8A86B"/>
+        <!-- eyes -->
+        <circle cx="63" cy="80" r="8" fill="#3D2000"/>
+        <circle cx="97" cy="80" r="8" fill="#3D2000"/>
+        <circle cx="65" cy="77" r="3" fill="white"/>
+        <circle cx="99" cy="77" r="3" fill="white"/>
+        <!-- nose -->
+        <ellipse cx="80" cy="97" rx="10" ry="7" fill="#8B5623"/>
+        <!-- smile -->
+        <path d="M68 108 Q80 118 92 108" stroke="#8B5623" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- blush -->
+        <circle cx="52" cy="96" r="9" fill="#FF9BB5" opacity="0.5"/>
+        <circle cx="108" cy="96" r="9" fill="#FF9BB5" opacity="0.5"/>
+        <!-- bandage on forehead -->
+        <rect x="60" y="60" width="40" height="14" rx="4" fill="#FFD6E0" stroke="#FF9BB5" stroke-width="1.5"/>
+        <line x1="68" y1="60" x2="68" y2="74" stroke="#FF9BB5" stroke-width="1.5"/>
+        <line x1="92" y1="60" x2="92" y2="74" stroke="#FF9BB5" stroke-width="1.5"/>
+        <!-- heart -->
+        <path d="M74 40 C74 37 71 34 68 34 C65 34 62 36.5 62 40 C62 44 68 49 74 53 C80 49 86 44 86 40 C86 36.5 83 34 80 34 C77 34 74 37 74 40Z" fill="#FF9BB5" transform="translate(6, -8)"/>
+      </svg>
+    </div>
+
+    <h1>Get Well Soon,<br>Cutuuuu! 🌸</h1>
+    <p class="hero-sub">Sending you all the warmth, love, and cozy hugs your heart can hold 💕</p>
+  </section>
+
+  <div class="big-message">
+    <p>
+      Heyyyluuuu! 🌟 I know things got a little overwhelming last week and you're not feeling alright.
+      But just know that <strong>you are stronger than you think</strong>, and every hard moment
+      is just making room for something beautiful. I'm rooting for you
+      <strong>every single step of the way</strong>. You are soooooooo loved pyaara baccha. 🐻✨
+    </p>
+  </div>
+
+  <div class="hearts-row">
+    <span class="heart-pill">🌸 You are loved</span>
+    <span class="heart-pill">💛 You are brave</span>
+    <span class="heart-pill">🐻 You are enough</span>
+  </div>
+
+  <div class="footer">Made with 💕 just for you</div>
+</div>
+
+<!-- ===== PAGE 2: MISS YOU ===== -->
+<div id="page-missyou" class="page">
+  <section class="miss-hero">
+    <h1>I Miss You Beary Much 💛</h1>
+    <p style="font-size:17px; color: var(--text-mid); max-width:500px; margin: 0 auto;">Every day feels a little less sparkly without you around 🌟</p>
+  </section>
+
+  <section class="reasons-section">
+    <h2>reasons I miss you 🐾</h2>
+    <div class="reason-item">
+      <span class="reason-num">1</span>
+      <p class="reason-text">Your laugh is literally the most contagious, joy-spreading thing in the universe 🌟</p>
+    </div>
+    <div class="reason-item">
+      <span class="reason-num">2</span>
+      <p class="reason-text">Nobody understands me the way you do! You just get me 💛</p>
+    </div>
+    <div class="reason-item">
+      <span class="reason-num">3</span>
+      <p class="reason-text">You make every boring day worth remembering 🌸</p>
+    </div>
+    <div class="reason-item">
+      <span class="reason-num">4</span>
+      <p class="reason-text">Your kindness and warmth genuinely make the world a better, softer place 🫂</p>
+    </div>
+    <div class="reason-item">
+      <span class="reason-num">5</span>
+      <p class="reason-text">Because when you feel better, we have soooooo many things to catch up on! ✨</p>
+    </div>
+  </section>
+
+  <div class="footer">Counting down until we're together once and for all 🐻💛</div>
+</div>
+
+<!-- ===== PAGE 3: CHEER UP ===== -->
+<div id="page-cheerup" class="page">
+  <section class="cheer-hero">
+    <h1>A Little Pick-Me-Up 🌸</h1>
+    <p style="font-size:17px; color: var(--text-mid); max-width:500px; margin: 0 auto;">Because you deserve all the smiles today 🐻💕</p>
+  </section>
+
+  <!-- HUG SECTION -->
+  <section class="hug-section">
+    <div id="hug-display">
+      <span class="hug-bear" id="bear-left">🐻</span>
+      <span id="hug-heart">💕</span>
+      <span class="hug-bear" id="bear-right">🐼</span>
+    </div>
+    <p id="hug-msg">Press the button for a virtual hug! 🌸</p>
+    <button class="hug-btn" onclick="sendHug()">🫂 Send a Virtual Hug!</button>
+  </section>
+
+  <!-- AFFIRMATIONS -->
+  <section class="affirmations">
+    <h2>today's little truth 💫</h2>
+    <div class="affirmation-box">
+      <div id="affirmation-text">You are more resilient than you know. 🌱</div>
+      <button class="affirmation-btn" onclick="newAffirmation()">✨ New Affirmation</button>
+    </div>
+  </section>
+
+  <!-- WISHES -->
+  <section class="wishes">
+    <h2>my wishes for you 🌠</h2>
+    <div class="wishes-grid">
+      <div class="wish-bubble">
+        <span class="wish-icon">🌸</span>
+        I wish you mornings that feel gentle and light.
+      </div>
+      <div class="wish-bubble">
+        <span class="wish-icon">💪</span>
+        I wish you the strength to face whatever comes your way.
+      </div>
+      <div class="wish-bubble">
+        <span class="wish-icon">🌙</span>
+        I wish you nights that are peaceful, restful, and calm.
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">You've got this, and I've got you 🐻🌸</div>
+</div>
+
+<!-- ===== PAGE 4: LETTER ===== -->
+<div id="page-letter" class="page">
+  <div class="letter-page">
+    <h1>A Letter From Me To You 💌</h1>
+    <div class="letter-envelope">
+      <div class="letter-sticker-row">
+        <span class="sticker">🌸</span>
+        <span class="sticker">🐻</span>
+        <span class="sticker">💕</span>
+        <span class="sticker">✨</span>
+      </div>
+      <div class="letter-text">
+        <p>Nehaaaaaa,</p>
+        <p>
+          I know right now the days feel heavy. I know there are moments when everything feels
+          like too much, and the light seems just out of reach. I want you to know that <strong>it
+          is completely okay to feel all of that.</strong> You don't have to be brave or strong
+          every single moment.
+        </p>
+        <p>
+          But I also need you to know something important, <strong>you are one of the most
+          remarkable, warm, and wonderful people</strong> I have ever had the joy of knowing.
+          Your spirit, even on its quietest days, lights up the people around you more than
+          you realize.
+        </p>
+        <p>
+          This season of hard things? It's just a season. <strong>It will pass.</strong>
+          And while it's here, I am right beside you, even when we're apart. Every time you
+          smile, every time you rest, every tiny step forward, I am cheering for you sooooooo loudly. 📣
+        </p>
+        <p>
+          Heal at your own pace. Be gentle with yourself the way you are gentle with everyone
+          else. Eat the cozy food. Take the long naps. Watch the comfort shows.
+          <strong>You deserve to take care of yourself.</strong>
+        </p>
+        <p>
+          And when you're ready, I'll be here with a big hug, and all the
+          time in the world to just be with you. 🐻☕
+        </p>
+        <div class="letter-sign">
+          With all my love always,<br>
+          Yours Loving (Nickname for me TBD) 🐾💛
+        </div>
+      </div>
+    </div>
+    <button class="confetti-btn" onclick="launchConfetti()">🎉 Celebrate You!</button>
+  </div>
+  <div class="footer">This was made with every ounce of love my heart could gather for you 🐻💕</div>
+</div>
+
+<script>
+  // FLOATING PARTICLES
+  const emojis = ['🌸','💕','⭐','🌟','✨','🍀','🌺','💛','🌷','🫧'];
+  const container = document.getElementById('particles');
+  for(let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (8 + Math.random() * 14) + 's';
+    el.style.animationDelay = (Math.random() * 12) + 's';
+    el.style.fontSize = (14 + Math.random() * 14) + 'px';
+    container.appendChild(el);
+  }
+
+  // PAGE NAVIGATION
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // VIRTUAL HUG
+  const hugMessages = [
+    'Sending you the warmest hug ever! 🌸',
+    'Bear hug incoming! You are so loved! 🐻💕',
+    'Squeezing you tight, friend! 🫂✨',
+    'You deserve all the hugs in the world! 💛',
+    'A big cozy hug just for you! 🌷',
+    'Wrapping you in all the good vibes! ⭐'
+  ];
+  let hugCount = 0;
+  function sendHug() {
+    const bearL = document.getElementById('bear-left');
+    const bearR = document.getElementById('bear-right');
+    const heart = document.getElementById('hug-heart');
+    const msg = document.getElementById('hug-msg');
+
+    bearL.classList.remove('hugging');
+    bearR.classList.remove('hugging');
+    void bearL.offsetWidth;
+
+    bearL.style.animation = 'none';
+    bearR.style.animation = 'none';
+    void bearL.offsetWidth;
+
+    bearL.style.animation = 'hugMoveLeft 1s ease-in-out forwards';
+    bearR.style.animation = 'hugMoveRight 1s ease-in-out forwards';
+
+    heart.style.transform = 'scale(1.5)';
+    heart.style.transition = 'transform 0.3s';
+    setTimeout(() => { heart.style.transform = 'scale(1)'; }, 600);
+
+    msg.textContent = hugMessages[hugCount % hugMessages.length];
+    msg.style.transform = 'scale(1.1)';
+    setTimeout(() => { msg.style.transform = 'scale(1)'; }, 300);
+    hugCount++;
+  }
+
+  // Add keyframes dynamically
+  const styleEl = document.createElement('style');
+  styleEl.textContent = `
+    @keyframes hugMoveLeft {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(22px) scale(1.2); }
+      70% { transform: translateX(18px) scale(1.15); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    @keyframes hugMoveRight {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(-22px) scale(1.2); }
+      70% { transform: translateX(-18px) scale(1.15); }
+      100% { transform: translateX(0) scale(1); }
+    }
+  `;
+  document.head.appendChild(styleEl);
+
+  // AFFIRMATIONS
+  const affirmations = [
+    'You are more resilient than you know. 🌱',
+    'This hard season is not forever. Brighter days are coming. ☀️',
+    'Your feelings are valid. All of them. 💛',
+    'You don\'t have to have it all figured out. Just breathe. 🌸',
+    'You are worthy of rest, love, and softness. 🐻',
+    'Every small step forward counts. Even tiny ones. ✨',
+    'The fact that you\'re still here? That\'s incredibly brave. 💪',
+    'You matter deeply to the people who love you. 💕',
+    'Healing isn\'t linear, and that\'s perfectly okay. 🌿',
+    'You are doing better than you think you are. 🌟'
+  ];
+  let affIdx = 0;
+  function newAffirmation() {
+    affIdx = (affIdx + 1) % affirmations.length;
+    const el = document.getElementById('affirmation-text');
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(10px)';
+    setTimeout(() => {
+      el.textContent = affirmations[affIdx];
+      el.style.transition = 'all 0.4s ease';
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 200);
+  }
+
+  // CONFETTI
+  const confettiColors = ['#FF9BB5','#FFD166','#C47B3F','#E8D5F5','#C8F0D8','#C9E8FF','#FF6B9D','#FFB347'];
+  function launchConfetti() {
+    for(let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        piece.style.width = (6 + Math.random() * 10) + 'px';
+        piece.style.height = (6 + Math.random() * 10) + 'px';
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+        piece.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4000);
+      }, i * 20);
+    }
+  }
+</script>
+</body>
+</html>
